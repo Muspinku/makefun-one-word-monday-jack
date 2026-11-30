@@ -4,6 +4,7 @@
 // The entry is a fixed string: the program is deterministic and writes
 // exactly this word, no trailing newline, so the gate sees 1-20
 // characters of UTF-8 and nothing else.
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -46,3 +47,4 @@ writeFileSync(target, ENTRY, 'utf8');
 if (readFileSync(target, 'utf8') !== ENTRY) {
   throw new Error('entry.txt does not match ENTRY after writing');
 }
+console.log(`wrote entry.txt: ${ENTRY.length} chars, sha256 ${createHash('sha256').update(ENTRY, 'utf8').digest('hex')}`);
